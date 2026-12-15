@@ -1,5 +1,6 @@
 name: Extract SuperLiveMail bot
 on:
+  workflow_dispatch:
   push:
     paths:
       - "SuperLiveMail_TG_Bot_v2.zip.b64"
