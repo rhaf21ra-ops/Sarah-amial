@@ -1,0 +1,26 @@
+name: Extract SuperLiveMail bot
+on:
+  push:
+    paths:
+      - "SuperLiveMail_TG_Bot_v2.zip.b64"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and validate archive
+        run: |
+          base64 --decode SuperLiveMail_TG_Bot_v2.zip.b64 > /tmp/SuperLiveMail_TG_Bot_v2.zip
+          unzip -t /tmp/SuperLiveMail_TG_Bot_v2.zip
+      - name: Extract project files
+        run: |
+          unzip -o /tmp/SuperLiveMail_TG_Bot_v2.zip -d .
+          rm SuperLiveMail_TG_Bot_v2.zip.b64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SuperLiveMailBot
+          git add -u SuperLiveMail_TG_Bot_v2.zip.b64
+          git commit -m "Extract SuperLiveMail Telegram bot source files"
+          git push
